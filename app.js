@@ -23,7 +23,7 @@ function renderBlocks(blocks) {
 async function main() {
     let data;
     try {
-        const res = await fetch('content.json', { cache: 'no-cache' });
+        const res = await fetch(`content.json?t=${Date.now()}`, { cache: 'no-store' });
         data = await res.json();
     } catch (e) {
         $('#main').innerHTML = '<p>コンテンツを読み込めませんでした。</p>';
