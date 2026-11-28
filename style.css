@@ -344,6 +344,42 @@ main section li::marker { color: var(--marker); font-weight: 700; }
     color: var(--note-text);
 }
 
+/* ─── Tables ─── */
+.table-wrap {
+    overflow-x: auto;
+    margin-bottom: 14px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 7px 11px;
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-2);
+}
+
+th {
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+td:first-child {
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+}
+
+tbody tr:nth-child(even) { background: rgba(128, 140, 155, 0.06); }
+
 /* ─── News ─── */
 .news-item {
     padding: 10px 2px 12px;
