@@ -344,6 +344,49 @@ main section li::marker { color: var(--marker); font-weight: 700; }
     color: var(--note-text);
 }
 
+/* ─── Nav group labels / accordion ─── */
+.nav-group {
+    flex: none;
+    align-self: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    color: var(--faint);
+    padding-left: 9px;
+}
+
+details.acc {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    overflow: hidden;
+}
+
+details.acc summary {
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 15.5px;
+    padding: 9px 13px;
+    list-style: none;
+    background: var(--surface-2);
+    border-left: 4px solid #00aeef;
+    color: var(--text);
+}
+
+details.acc summary::-webkit-details-marker { display: none; }
+
+details.acc summary::after {
+    content: "＋";
+    float: right;
+    color: var(--muted);
+    font-weight: 400;
+}
+
+details.acc[open ] summary::after { content: "－"; }
+
+.acc-body { padding: 8px 14px 4px; }
+.acc-body p:last-child, .acc-body ul:last-child { margin-bottom: 6px; }
+
 /* ─── Tables ─── */
 .table-wrap {
     overflow-x: auto;

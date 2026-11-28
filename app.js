@@ -40,6 +40,30 @@ function initTheme() {
     });
 }
 
+function renderSection(s) {
+    if (!s.accordion) return renderBlocks(s.blocks);
+    let html = '';
+    let group = null;
+    const flush = () => {
+        if (!group) return;
+        html += `<details class="acc"><summary>${esc(group.title)}</summary>` +
+            `<div class="acc-body">${renderBlocks(group.blocks)}</div></details>`;
+        group = null;
+    };
+    for (const b of s.blocks || []) {
+        if (b.type === 'h3') {
+            flush();
+            group = { title: b.text, blocks: [] };
+        } else if (group) {
+            group.blocks.push(b);
+        } else {
+            html += renderBlocks([b]);
+        }
+    }
+    flush();
+    return html;
+}
+
 function initSearch() {
     const input = $('#search');
     const status = $('#search-status');
@@ -62,7 +86,10 @@ function initSearch() {
         for (const s of sections) {
             const hit = s.textContent.toLowerCase().includes(q);
             s.hidden = !hit;
-            if (hit) hits++;
+            if (hit) {
+                hits++;
+                for (const det of s.querySelectorAll('details')) det.open = true;
+            }
         }
         noRes.hidden = hits > 0;
         status.textContent = hits ? `${hits}件` : '';
@@ -171,12 +198,20 @@ function renderSectionsPage(data, page) {
         </section>`;
         return;
     }
-    $('#nav').innerHTML = sections.map((s) =>
-        `<a href="#${esc(s.id)}">${esc(s.nav || s.title)}</a>`).join('');
+    let navHtml = '';
+    let lastGroup = null;
+    for (const s of sections) {
+        if (s.group && s.group !== lastGroup) {
+            navHtml += `<span class="nav-group">${esc(s.group)}</span>`;
+            lastGroup = s.group;
+        }
+        navHtml += `<a href="#${esc(s.id)}">${esc(s.nav || s.title)}</a>`;
+    }
+    $('#nav').innerHTML = navHtml;
     $('#main').innerHTML = sections.map((s) => `
         <section id="${esc(s.id)}">
             <h2>${esc(s.title)}</h2>
-            ${renderBlocks(s.blocks)}
+            ${renderSection(s)}
         </section>`).join('');
 }
 
