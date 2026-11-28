@@ -3,7 +3,7 @@
     --bg: #f2f6f4;
     --surface: #ffffff;
     --surface-2: #edf3f0;
-    --toolbar-bg: rgba(248, 251, 249, 0.92);
+    --toolbar-bg: #f8fbf9;
     --text: #172522;
     --text-2: #394b46;
     --muted: #657772;
@@ -33,7 +33,7 @@ html[data-theme="dark"] {
     --bg: #0d1514;
     --surface: #141f1d;
     --surface-2: #1b2a26;
-    --toolbar-bg: rgba(13, 21, 20, 0.92);
+    --toolbar-bg: #0d1514;
     --text: #edf5f1;
     --text-2: #c7d5cf;
     --muted: #9aada5;
@@ -67,10 +67,7 @@ html {
 body {
     min-height: 100vh;
     margin: 0;
-    background:
-        radial-gradient(ellipse at 4% 0%, rgba(119, 198, 160, 0.12), transparent 34rem),
-        radial-gradient(ellipse at 96% 10%, rgba(109, 181, 185, 0.1), transparent 30rem),
-        var(--bg);
+    background: var(--bg);
     color: var(--text);
     font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
         "Yu Gothic UI", Meiryo, system-ui, sans-serif;
@@ -97,8 +94,6 @@ body {
     background: var(--toolbar-bg);
     border-bottom: 1px solid var(--border);
     box-shadow: 0 8px 28px rgba(20, 48, 40, 0.055);
-    -webkit-backdrop-filter: blur(18px) saturate(1.25);
-    backdrop-filter: blur(18px) saturate(1.25);
 }
 
 .toolbar-inner {
@@ -337,7 +332,6 @@ main section {
     background: var(--surface);
     box-shadow: var(--shadow);
     scroll-margin-top: 190px;
-    animation: card-enter 0.35s ease both;
 }
 
 main section::before {
@@ -350,9 +344,6 @@ main section::before {
     content: "";
     opacity: 0.75;
 }
-
-main section:nth-of-type(2) { animation-delay: 35ms; }
-main section:nth-of-type(3) { animation-delay: 70ms; }
 
 h2 {
     display: flex;
@@ -574,11 +565,6 @@ code {
 :where(a, button, input):focus-visible {
     outline: 3px solid var(--focus-outline);
     outline-offset: 3px;
-}
-
-@keyframes card-enter {
-    from { opacity: 0; transform: translateY(7px); }
-    to { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 700px) {
