@@ -68,6 +68,7 @@ function initScrollspy() {
     for (const a of document.querySelectorAll('nav a')) {
         links.set(a.getAttribute('href').slice(1), a);
     }
+    if (!links.size) return;
     const obs = new IntersectionObserver((entries) => {
         for (const e of entries) {
             if (!e.isIntersecting) continue;
@@ -90,31 +91,8 @@ function initToTop() {
     btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
 
-async function main() {
-    initTheme();
-    let data;
-    try {
-        const res = await fetch(`content.json?t=${Date.now()}`, { cache: 'no-store' });
-        data = await res.json();
-    } catch (e) {
-        $('#main').innerHTML = '<p>コンテンツを読み込めませんでした。</p>';
-        return;
-    }
-    document.title = `${data.serverName} — 公式ポータル`;
-    if (data.tagline) $('#brand-name').textContent = `${data.serverName} 公式ポータル`;
-    $('#updated').textContent = data.updated ? `最終更新 ${data.updated}` : '';
-
-    const news = data.news || [];
-    const sections = data.sections || [];
-    const navItems = [];
-    if (news.length) navItems.push('<a href="#news">ニュース</a>');
-    for (const s of sections) navItems.push(`<a href="#${esc(s.id)}">${esc(s.nav || s.title)}</a>`);
-    if ((data.changelog || []).length) navItems.push('<a href="#changelog">更新履歴</a>');
-    $('#nav').innerHTML = navItems.join('');
-
-    let html = '';
-    if (news.length) {
-        html += `
+function newsSection(news) {
+    return `
         <section id="news">
             <h2>ニュース</h2>
             ${news.map((n) => `
@@ -124,25 +102,96 @@ async function main() {
                     <p>${esc(n.text)}</p>
                 </div>`).join('')}
         </section>`;
-    }
-    html += sections.map((s) => `
-        <section id="${esc(s.id)}">
-            <h2>${esc(s.title)}</h2>
-            ${renderBlocks(s.blocks)}
-        </section>`).join('');
+}
 
-    if ((data.changelog || []).length) {
-        html += `
+function changelogSection(changelog) {
+    return `
         <section id="changelog">
             <h2>更新履歴</h2>
-            ${data.changelog.map((c) => `
+            ${changelog.map((c) => `
                 <div class="change">
                     <span class="change-date">${esc(c.date)}</span>
                     <span>${esc(c.text)}</span>
                 </div>`).join('')}
         </section>`;
+}
+
+function renderHome(data) {
+    const navItems = [];
+    let html = '';
+    if ((data.news || []).length) {
+        navItems.push('<a href="#news">ニュース</a>');
+        html += newsSection(data.news);
     }
+    if (data.concept) {
+        navItems.push('<a href="#concept">コンセプト</a>');
+        html += `
+        <section id="concept">
+            <h2>${esc(data.concept.title || 'サーバーコンセプト')}</h2>
+            ${renderBlocks(data.concept.blocks)}
+        </section>`;
+    }
+    html += `
+        <section id="guide">
+            <h2>ガイド</h2>
+            <div class="link-cards">
+                <a class="link-card" href="rules.html">
+                    <span class="link-card-title">サーバールール</span>
+                    <span class="link-card-desc">参加前に必ず読んでください</span>
+                </a>
+                <a class="link-card" href="manual.html">
+                    <span class="link-card-title">市民マニュアル</span>
+                    <span class="link-card-desc">コマンド一覧から各種仕様まで</span>
+                </a>
+            </div>
+        </section>`;
+    navItems.push('<a href="#guide">ガイド</a>');
+    if ((data.changelog || []).length) {
+        navItems.push('<a href="#changelog">更新履歴</a>');
+        html += changelogSection(data.changelog);
+    }
+    $('#nav').innerHTML = navItems.join('');
     $('#main').innerHTML = html;
+}
+
+function renderSectionsPage(data, page) {
+    const sections = (data.pages && data.pages[page]) || [];
+    if (!sections.length) {
+        $('#nav').innerHTML = '';
+        $('#main').innerHTML = `
+        <section>
+            <h2>市民マニュアル</h2>
+            <p>市民マニュアルは近日公開予定です。</p>
+        </section>`;
+        return;
+    }
+    $('#nav').innerHTML = sections.map((s) =>
+        `<a href="#${esc(s.id)}">${esc(s.nav || s.title)}</a>`).join('');
+    $('#main').innerHTML = sections.map((s) => `
+        <section id="${esc(s.id)}">
+            <h2>${esc(s.title)}</h2>
+            ${renderBlocks(s.blocks)}
+        </section>`).join('');
+}
+
+async function main() {
+    initTheme();
+    const page = document.body.dataset.page || 'home';
+    for (const a of document.querySelectorAll('#page-tabs a')) {
+        if (a.dataset.tab === page) a.classList.add('active');
+    }
+    let data;
+    try {
+        const res = await fetch(`content.json?t=${Date.now()}`, { cache: 'no-store' });
+        data = await res.json();
+    } catch (e) {
+        $('#main').innerHTML = '<p>コンテンツを読み込めませんでした。</p>';
+        return;
+    }
+    $('#updated').textContent = data.updated ? `最終更新 ${data.updated}` : '';
+
+    if (page === 'home') renderHome(data);
+    else renderSectionsPage(data, page);
 
     initSearch();
     initScrollspy();

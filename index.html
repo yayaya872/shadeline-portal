@@ -14,7 +14,7 @@ try {
 </script>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="home">
 <div class="accent-bar"></div>
 <div id="toolbar">
     <div class="toolbar-inner">
@@ -29,8 +29,13 @@ try {
             </div>
             <button id="theme-toggle" aria-label="表示テーマ切り替え"></button>
         </div>
+        <div id="page-tabs">
+            <a href="index.html" data-tab="home">トップ</a>
+            <a href="rules.html" data-tab="rules">サーバールール</a>
+            <a href="manual.html" data-tab="manual">市民マニュアル</a>
+        </div>
         <div id="search-wrap">
-            <input id="search" type="search" placeholder="ルール内を検索（例：人質、初心者、声判断）" autocomplete="off">
+            <input id="search" type="search" placeholder="ニュース・ページ内を検索" autocomplete="off">
             <span id="search-status"></span>
         </div>
         <nav id="nav"></nav>
