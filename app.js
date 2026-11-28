@@ -8,8 +8,16 @@ function esc(s) {
     }[c]));
 }
 
-function paragraphs(el, texts) {
-    el.innerHTML = (texts || []).map((t) => `<p>${esc(t)}</p>`).join('');
+function renderBlocks(blocks) {
+    return (blocks || []).map((b) => {
+        if (b.type === 'p') return `<p>${esc(b.text)}</p>`;
+        if (b.type === 'h3') return `<h3 class="block-h3">${esc(b.text)}</h3>`;
+        if (b.type === 'list') {
+            return `<ul>${(b.items || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+        }
+        if (b.type === 'note') return `<p class="note">${esc(b.text)}</p>`;
+        return '';
+    }).join('');
 }
 
 async function main() {
@@ -18,7 +26,7 @@ async function main() {
         const res = await fetch('content.json', { cache: 'no-cache' });
         data = await res.json();
     } catch (e) {
-        document.querySelector('main').innerHTML = '<p>コンテンツを読み込めませんでした。</p>';
+        $('#main').innerHTML = '<p>コンテンツを読み込めませんでした。</p>';
         return;
     }
     document.title = `${data.serverName} — 公式ポータル`;
@@ -26,39 +34,30 @@ async function main() {
     $('#tagline').textContent = data.tagline || '';
     $('#updated').textContent = data.updated ? `最終更新 ${data.updated}` : '';
 
-    paragraphs($('#about-body'), data.about);
+    const sections = data.sections || [];
+    const navItems = sections.map((s) =>
+        `<a href="#${esc(s.id)}">${esc(s.nav || s.title)}</a>`);
+    if ((data.changelog || []).length) navItems.push('<a href="#changelog">更新履歴</a>');
+    $('#nav').innerHTML = navItems.join('');
 
-    $('#rules-intro').textContent = data.rulesIntro || '';
-    $('#rules-list').innerHTML = (data.rules || []).map((r, i) => `
-        <div class="rule">
-            <div class="rule-num">${i + 1}</div>
-            <div>
-                <h3>${esc(r.title)}</h3>
-                <p>${esc(r.text)}</p>
-            </div>
-        </div>`).join('');
-    paragraphs($('#rules-notes'), data.rulesNotes);
+    let html = sections.map((s) => `
+        <section id="${esc(s.id)}">
+            <h2>${esc(s.title)}</h2>
+            ${renderBlocks(s.blocks)}
+        </section>`).join('');
 
-    $('#systems-list').innerHTML = (data.systems || []).map((s) => `
-        <div class="system">
-            <div class="system-head">
-                <h3>${esc(s.name)}</h3>
-                ${s.status ? `<span class="badge">${esc(s.status)}</span>` : ''}
-            </div>
-            <p>${esc(s.text)}</p>
-        </div>`).join('');
-
-    $('#changelog-list').innerHTML = (data.changelog || []).map((c) => `
-        <div class="change">
-            <span class="change-date">${esc(c.date)}</span>
-            <span>${esc(c.text)}</span>
-        </div>`).join('');
-
-    $('#faq-list').innerHTML = (data.faq || []).map((f) => `
-        <div class="faq-item">
-            <h3>Q. ${esc(f.q)}</h3>
-            <p>${esc(f.a)}</p>
-        </div>`).join('');
+    if ((data.changelog || []).length) {
+        html += `
+        <section id="changelog">
+            <h2>更新履歴</h2>
+            ${data.changelog.map((c) => `
+                <div class="change">
+                    <span class="change-date">${esc(c.date)}</span>
+                    <span>${esc(c.text)}</span>
+                </div>`).join('')}
+        </section>`;
+    }
+    $('#main').innerHTML = html;
 }
 
 main();

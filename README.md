@@ -1,6 +1,6 @@
 # Shadeline RP 公式ポータル
 
-FiveMサーバー「Shadeline RP」の公式ポータルサイト。ルール・仕様・更新履歴・FAQを掲載する。
+FiveMサーバー「Shadeline RP」の公式ポータルサイト。サーバールール等を掲載する。
 ゲーム内コマンド `/portal`（slr-hud）からも同じページが開けるので、更新はここだけで済む。
 
 - 公開URL: https://yayaya872.github.io/shadeline-portal/
@@ -10,9 +10,12 @@ FiveMサーバー「Shadeline RP」の公式ポータルサイト。ルール・
 ## content.json の編集
 
 - `updated`: 最終更新日（YYYY-MM-DD）
-- `about`: サーバー紹介の段落（文字列の配列）
-- `rules`: 禁止事項（`title` と `text` の配列）
-- `rulesNotes`: ルールの補足（段落の配列）
-- `systems`: 仕様・遊び方（`name` / `status` / `text`。未定のものは status を「準備中」に）
+- `sections`: 本文のセクション配列。各セクションは `id`（URLアンカー）/ `nav`（ナビの短い名前）/ `title`（見出し）/ `blocks`
+- `blocks` の種類:
+  - `{"type": "p", "text": "..."}` 段落
+  - `{"type": "h3", "text": "..."}` 小見出し
+  - `{"type": "list", "items": ["...", "..."]}` 箇条書き
+  - `{"type": "note", "text": "..."}` 強調ボックス
 - `changelog`: 更新履歴（`date` と `text`、新しいものを上）
-- `faq`: よくある質問（`q` と `a`）
+
+掲載中のルール文面は Discord の公式ルール（2026-11-28 に運営から提供されたもの）が正本。
