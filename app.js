@@ -20,6 +20,62 @@ function renderBlocks(blocks) {
     }).join('');
 }
 
+function initSearch() {
+    const input = $('#search');
+    const status = $('#search-status');
+    const sections = [...document.querySelectorAll('main section')];
+    const noRes = document.createElement('div');
+    noRes.id = 'no-results';
+    noRes.textContent = '一致する内容が見つかりませんでした。別の言葉で試してみてください。';
+    noRes.hidden = true;
+    $('#main').appendChild(noRes);
+
+    input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) {
+            for (const s of sections) s.hidden = false;
+            noRes.hidden = true;
+            status.textContent = '';
+            return;
+        }
+        let hits = 0;
+        for (const s of sections) {
+            const hit = s.textContent.toLowerCase().includes(q);
+            s.hidden = !hit;
+            if (hit) hits++;
+        }
+        noRes.hidden = hits > 0;
+        status.textContent = hits ? `${hits}件` : '';
+    });
+}
+
+function initScrollspy() {
+    const links = new Map();
+    for (const a of document.querySelectorAll('nav a')) {
+        links.set(a.getAttribute('href').slice(1), a);
+    }
+    const obs = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            for (const a of links.values()) a.classList.remove('active');
+            const link = links.get(e.target.id);
+            if (link) {
+                link.classList.add('active');
+                link.scrollIntoView({ block: 'nearest', inline: 'center' });
+            }
+        }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    for (const s of document.querySelectorAll('main section')) obs.observe(s);
+}
+
+function initToTop() {
+    const btn = $('#to-top');
+    window.addEventListener('scroll', () => {
+        btn.hidden = window.scrollY < 600;
+    }, { passive: true });
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
 async function main() {
     let data;
     try {
@@ -30,7 +86,6 @@ async function main() {
         return;
     }
     document.title = `${data.serverName} — 公式ポータル`;
-    $('#server-name').textContent = data.serverName || 'Shadeline RP';
     $('#tagline').textContent = data.tagline || '';
     $('#updated').textContent = data.updated ? `最終更新 ${data.updated}` : '';
 
@@ -58,6 +113,10 @@ async function main() {
         </section>`;
     }
     $('#main').innerHTML = html;
+
+    initSearch();
+    initScrollspy();
+    initToTop();
 }
 
 main();
