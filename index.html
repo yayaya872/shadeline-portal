@@ -8,9 +8,9 @@
 <script>
 try {
     var t = localStorage.getItem('slr-theme');
-    if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    if (!t) t = 'dark';
     document.documentElement.dataset.theme = t;
-} catch (e) { document.documentElement.dataset.theme = 'light'; }
+} catch (e) { document.documentElement.dataset.theme = 'dark'; }
 </script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -39,6 +39,19 @@ try {
             <span id="search-status"></span>
         </div>
         <nav id="nav"></nav>
+    </div>
+</div>
+<div id="hero">
+    <div class="hero-inner">
+        <picture>
+            <source srcset="logo.webp" type="image/webp">
+            <img class="hero-logo" src="logo.png" alt="Shadeline RP">
+        </picture>
+        <p class="hero-tag">FiveMロールプレイサーバー「Shadeline RP」の公式ポータル</p>
+        <div class="hero-ctas">
+            <a class="cta-btn cta-green" href="rules.html">サーバールール</a>
+            <a class="cta-btn cta-pink" href="manual.html">市民マニュアル</a>
+        </div>
     </div>
 </div>
 <main id="main"></main>
