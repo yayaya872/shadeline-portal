@@ -5,23 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shadeline RP — 公式ポータル</title>
 <link rel="icon" href="logo.png">
+<script>
+try {
+    var t = localStorage.getItem('slr-theme');
+    if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+} catch (e) { document.documentElement.dataset.theme = 'light'; }
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-    <div class="header-inner">
-        <picture>
-            <source srcset="logo.webp" type="image/webp">
-            <img id="logo" src="logo.png" alt="Shadeline RP">
-        </picture>
-        <h1 class="visually-hidden">Shadeline RP</h1>
-        <p id="tagline"></p>
-        <p id="updated"></p>
-    </div>
-    <div class="accent-bar"></div>
-</header>
+<div class="accent-bar"></div>
 <div id="toolbar">
     <div class="toolbar-inner">
+        <div id="brand">
+            <picture>
+                <source srcset="logo.webp" type="image/webp">
+                <img id="logo" src="logo.png" alt="Shadeline RP">
+            </picture>
+            <div id="brand-text">
+                <span id="brand-name">Shadeline RP 公式ポータル</span>
+                <span id="updated"></span>
+            </div>
+            <button id="theme-toggle" aria-label="表示テーマ切り替え"></button>
+        </div>
         <div id="search-wrap">
             <input id="search" type="search" placeholder="ルール内を検索（例：人質、初心者、声判断）" autocomplete="off">
             <span id="search-status"></span>

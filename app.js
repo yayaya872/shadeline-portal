@@ -20,6 +20,20 @@ function renderBlocks(blocks) {
     }).join('');
 }
 
+function initTheme() {
+    const btn = $('#theme-toggle');
+    const sync = () => {
+        btn.textContent = document.documentElement.dataset.theme === 'dark' ? '☀️' : '🌙';
+    };
+    sync();
+    btn.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('slr-theme', next); } catch (e) { /* ignore */ }
+        sync();
+    });
+}
+
 function initSearch() {
     const input = $('#search');
     const status = $('#search-status');
@@ -77,6 +91,7 @@ function initToTop() {
 }
 
 async function main() {
+    initTheme();
     let data;
     try {
         const res = await fetch(`content.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -86,16 +101,31 @@ async function main() {
         return;
     }
     document.title = `${data.serverName} — 公式ポータル`;
-    $('#tagline').textContent = data.tagline || '';
+    if (data.tagline) $('#brand-name').textContent = `${data.serverName} 公式ポータル`;
     $('#updated').textContent = data.updated ? `最終更新 ${data.updated}` : '';
 
+    const news = data.news || [];
     const sections = data.sections || [];
-    const navItems = sections.map((s) =>
-        `<a href="#${esc(s.id)}">${esc(s.nav || s.title)}</a>`);
+    const navItems = [];
+    if (news.length) navItems.push('<a href="#news">ニュース</a>');
+    for (const s of sections) navItems.push(`<a href="#${esc(s.id)}">${esc(s.nav || s.title)}</a>`);
     if ((data.changelog || []).length) navItems.push('<a href="#changelog">更新履歴</a>');
     $('#nav').innerHTML = navItems.join('');
 
-    let html = sections.map((s) => `
+    let html = '';
+    if (news.length) {
+        html += `
+        <section id="news">
+            <h2>ニュース</h2>
+            ${news.map((n) => `
+                <div class="news-item">
+                    <span class="news-date">${esc(n.date)}</span>
+                    <div class="news-title">${esc(n.title)}</div>
+                    <p>${esc(n.text)}</p>
+                </div>`).join('')}
+        </section>`;
+    }
+    html += sections.map((s) => `
         <section id="${esc(s.id)}">
             <h2>${esc(s.title)}</h2>
             ${renderBlocks(s.blocks)}
