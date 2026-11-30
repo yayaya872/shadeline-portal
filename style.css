@@ -639,6 +639,12 @@ code {
     #search-status { display: none; }
     #logo { width: 32px; height: 32px; }
     .link-cards { grid-template-columns: 1fr; }
+    /* With five tabs the equal split wraps labels on narrow
+       screens (e.g. the 372px pause-menu panel): switch to
+       natural-width tabs in a hidden-scrollbar horizontal strip. */
+    #page-tabs { overflow-x: auto; scrollbar-width: none; overscroll-behavior: contain; }
+    #page-tabs::-webkit-scrollbar { display: none; }
+    #page-tabs a { flex: 0 0 auto; white-space: nowrap; padding: 6px 14px; }
     #slideshow { height: 300px; }
     .slide-body { padding: 16px 16px 44px; }
     .slide-title { font-size: 21px; }

@@ -251,9 +251,17 @@ function renderHome(data) {
                     <span class="link-card-title">サーバールール</span>
                     <span class="link-card-desc">参加前に必ず読んでください</span>
                 </a>
+                <a class="link-card" href="guide.html">
+                    <span class="link-card-title">サーバーガイド</span>
+                    <span class="link-card-desc">初めての方へ・キー操作・コマンド・用語集</span>
+                </a>
                 <a class="link-card" href="manual.html">
                     <span class="link-card-title">市民マニュアル</span>
-                    <span class="link-card-desc">コマンド一覧から各種仕様まで</span>
+                    <span class="link-card-desc">ジョブ仕様・職業ルール・公務員ルール</span>
+                </a>
+                <a class="link-card" href="crime.html">
+                    <span class="link-card-title">犯罪・法律</span>
+                    <span class="link-card-desc">犯罪の仕様とルール・犯罪カタログ・法律（刑罰）</span>
                 </a>
             </div>
         </section>`;
@@ -299,6 +307,19 @@ async function main() {
     const page = document.body.dataset.page || 'home';
     for (const a of document.querySelectorAll('#page-tabs a')) {
         if (a.dataset.tab === page) a.classList.add('active');
+    }
+    // On narrow screens the tab strip scrolls horizontally: bring
+    // the active tab into view (scroll the strip only, never the
+    // window — same approach as the section-nav pill fix).
+    const tabsEl = document.querySelector('#page-tabs');
+    const activeTab = tabsEl && tabsEl.querySelector('a.active');
+    if (tabsEl && activeTab && tabsEl.scrollWidth > tabsEl.clientWidth) {
+        const tr = tabsEl.getBoundingClientRect();
+        const ar = activeTab.getBoundingClientRect();
+        tabsEl.scrollTo({
+            left: tabsEl.scrollLeft + (ar.left - tr.left) - (tabsEl.clientWidth - ar.width) / 2,
+            behavior: 'auto',
+        });
     }
     let data;
     try {
