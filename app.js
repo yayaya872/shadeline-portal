@@ -115,7 +115,18 @@ function initScrollspy() {
             const link = links.get(e.target.id);
             if (link) {
                 link.classList.add('active');
-                link.scrollIntoView({ block: 'nearest', inline: 'center' });
+                // Center the pill inside the nav strip only. scrollIntoView
+                // would drag the window itself back up to the nav, making
+                // the page impossible to scroll down.
+                const nav = link.closest('nav');
+                if (nav) {
+                    const nr = nav.getBoundingClientRect();
+                    const lr = link.getBoundingClientRect();
+                    nav.scrollTo({
+                        left: nav.scrollLeft + (lr.left - nr.left) - (nav.clientWidth - lr.width) / 2,
+                        behavior: 'smooth',
+                    });
+                }
             }
         }
     }, { rootMargin: '-30% 0px -60% 0px' });
