@@ -6,6 +6,17 @@ if (window.self !== window.top) {
     document.documentElement.classList.add('embedded');
 }
 
+// Relay Esc to the host page: once this iframe has keyboard focus, the
+// host's own Esc handling (closing the in-game pause menu) no longer
+// receives the key.
+if (window.self !== window.top) {
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            window.parent.postMessage({ type: 'slr-esc' }, '*');
+        }
+    });
+}
+
 const $ = (s) => document.querySelector(s);
 
 function esc(s) {
