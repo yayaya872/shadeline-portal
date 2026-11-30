@@ -9,6 +9,24 @@
       "text": "ニュース欄の表示テストです。クリスマスイベントの開催を予定しています。詳細は決まり次第お知らせします。"
     }
   ],
+  "events": [
+    {
+      "image": "hero.webp",
+      "pos": "center 30%",
+      "kicker": "ようこそ",
+      "title": "Shadeline RP へようこそ",
+      "text": "FiveMロールプレイサーバー「Shadeline RP」の公式ポータルです。参加前にサーバールールと市民マニュアルをご確認ください。",
+      "link": "rules.html",
+      "linkText": "サーバールールを見る"
+    },
+    {
+      "image": "hero.webp",
+      "pos": "center 78%",
+      "kicker": "イベント",
+      "title": "【テスト】クリスマスイベント開催！",
+      "text": "スライドショーの表示テストです。クリスマスイベントの開催を予定しています。詳細は決まり次第お知らせします。"
+    }
+  ],
   "concept": {
     "title": "サーバーコンセプト",
     "blocks": [

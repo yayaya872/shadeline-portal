@@ -166,6 +166,57 @@ function changelogSection(changelog) {
         </section>`;
 }
 
+function renderSlideshow(events) {
+    const box = $('#slideshow');
+    if (!box) return;
+    const list = events || [];
+    if (!list.length) { box.hidden = true; return; }
+    box.innerHTML = list.map((ev, i) => `
+        <div class="slide${i === 0 ? ' active' : ''}" style="background-image:url('${esc(ev.image || 'hero.webp')}');background-position:${esc(ev.pos || 'center')}">
+            <div class="slide-body">
+                <span class="slide-kicker">${esc(ev.kicker || 'イベント')}</span>
+                <div class="slide-title">${esc(ev.title || '')}</div>
+                <p class="slide-text">${esc(ev.text || '')}</p>
+                ${ev.link ? `<a class="slide-link" href="${esc(ev.link)}">${esc(ev.linkText || '詳しく見る')}</a>` : ''}
+            </div>
+        </div>`).join('') + `
+        <button class="ss-arrow ss-prev" aria-label="前のスライド">\u2039</button>
+        <button class="ss-arrow ss-next" aria-label="次のスライド">\u203a</button>
+        <div class="ss-dots">${list.map((_, i) => `<button data-i="${i}" aria-label="スライド${i + 1}"${i === 0 ? ' class="active"' : ''}></button>`).join('')}</div>`;
+    box.hidden = false;
+    box.classList.toggle('single', list.length < 2);
+    initSlideshow(box, list.length);
+}
+
+function initSlideshow(box, count) {
+    if (count < 2) return;
+    const slides = [...box.querySelectorAll('.slide')];
+    const dots = [...box.querySelectorAll('.ss-dots button')];
+    let cur = 0;
+    let timer = null;
+    const show = (i) => {
+        cur = (i + count) % count;
+        slides.forEach((s, j) => s.classList.toggle('active', j === cur));
+        dots.forEach((d, j) => d.classList.toggle('active', j === cur));
+    };
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+    const start = () => { stop(); timer = setInterval(() => show(cur + 1), 5500); };
+    box.querySelector('.ss-prev').addEventListener('click', () => { show(cur - 1); start(); });
+    box.querySelector('.ss-next').addEventListener('click', () => { show(cur + 1); start(); });
+    dots.forEach((d) => d.addEventListener('click', () => { show(Number(d.dataset.i)); start(); }));
+    box.addEventListener('pointerenter', stop);
+    box.addEventListener('pointerleave', start);
+    let tx = null;
+    box.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', (e) => {
+        if (tx === null) return;
+        const dx = e.changedTouches[0].clientX - tx;
+        if (Math.abs(dx) > 42) { show(cur + (dx < 0 ? 1 : -1)); start(); }
+        tx = null;
+    }, { passive: true });
+    start();
+}
+
 function renderHome(data) {
     const navItems = [];
     let html = '';
@@ -248,7 +299,7 @@ async function main() {
     }
     $('#updated').textContent = data.updated ? `最終更新 ${data.updated}` : '';
 
-    if (page === 'home') renderHome(data);
+    if (page === 'home') { renderHome(data); renderSlideshow(data.events); }
     else renderSectionsPage(data, page);
 
     initSearch();
