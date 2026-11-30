@@ -1,5 +1,11 @@
 'use strict';
 
+// When the site is embedded in an iframe (the in-game pause menu / F7 portal),
+// hide the page scrollbar. Scrolling itself stays available (wheel / touch).
+if (window.self !== window.top) {
+    document.documentElement.classList.add('embedded');
+}
+
 const $ = (s) => document.querySelector(s);
 
 function esc(s) {

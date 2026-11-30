@@ -207,6 +207,10 @@ nav {
 
 nav::-webkit-scrollbar { display: none; }
 
+/* Embedded (in-game) view only: hide the page scrollbar, keep scrolling. */
+html.embedded { scrollbar-width: none; }
+html.embedded::-webkit-scrollbar { display: none; }
+
 nav a {
     flex: none;
     color: var(--text-2);
