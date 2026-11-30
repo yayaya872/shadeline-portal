@@ -248,8 +248,12 @@ function renderHome(data) {
             <h2>ガイド</h2>
             <div class="link-cards">
                 <a class="link-card" href="rules.html">
-                    <span class="link-card-title">サーバールール</span>
+                    <span class="link-card-title">基本ルール</span>
                     <span class="link-card-desc">参加前に必ず読んでください</span>
+                </a>
+                <a class="link-card" href="penalty.html">
+                    <span class="link-card-title">禁止事項と処罰</span>
+                    <span class="link-card-desc">パワーゲーム・勧誘・処罰・NFCについて</span>
                 </a>
                 <a class="link-card" href="guide.html">
                     <span class="link-card-title">サーバーガイド</span>
