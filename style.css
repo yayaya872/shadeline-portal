@@ -761,8 +761,7 @@ p { margin-bottom: 12px; }
         padding: 28px 16px 32px 24px;
     }
 
-    /* トップには目次が無いので本文を2カラム分使う */
-    body[data-page="home"] main { grid-column: 2 / 4; }
+    /* トップも他のページと同じく、目次サイドバー＋本文の2カラムにする */
 }
 
 /* ═══ Narrow screens: sticky toc + compact toolbar ═══ */
