@@ -186,10 +186,12 @@ function renderSlideshow(events) {
     box.innerHTML = list.map((ev, i) => `
         <div class="slide${i === 0 ? ' active' : ''}" style="background-image:url('${esc(ev.image || 'hero.webp')}');background-position:${esc(ev.pos || 'center')}">
             <div class="slide-body">
-                <span class="slide-kicker">${esc(ev.kicker || 'イベント')}</span>
-                <div class="slide-title">${esc(ev.title || '')}</div>
-                <p class="slide-text">${esc(ev.text || '')}</p>
-                ${ev.link ? `<a class="slide-link" href="${esc(ev.link)}">${esc(ev.linkText || '詳しく見る')}</a>` : ''}
+                <div class="slide-panel">
+                    <span class="slide-kicker">${esc(ev.kicker || 'イベント')}</span>
+                    <div class="slide-title">${esc(ev.title || '')}</div>
+                    <p class="slide-text">${esc(ev.text || '')}</p>
+                    ${ev.link ? `<a class="slide-link" href="${esc(ev.link)}">${esc(ev.linkText || '詳しく見る')}</a>` : ''}
+                </div>
             </div>
         </div>`).join('') + `
         <button class="ss-arrow ss-prev" aria-label="前のスライド">\u2039</button>

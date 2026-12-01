@@ -276,6 +276,17 @@ nav a.active {
     color: #fff;
 }
 
+.slide-panel {
+    width: fit-content;
+    max-width: 100%;
+    background: rgba(5, 7, 10, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 14px;
+    padding: 16px 20px 18px;
+}
+
 .slide-kicker {
     display: inline-block;
     padding: 2px 11px;
@@ -671,7 +682,7 @@ p { margin-bottom: 12px; }
         grid-template-columns: minmax(0, 1fr) 232px minmax(0, 856px) minmax(0, 1fr);
     }
 
-    .accent-bar, #toolbar, footer { grid-column: 1 / -1; }
+    .accent-bar, #toolbar, #slideshow, footer { grid-column: 1 / -1; }
 
     .toolbar-inner { max-width: 1152px; }
 
