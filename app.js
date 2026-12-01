@@ -92,6 +92,7 @@ function initSearch() {
     $('#main').appendChild(noRes);
 
     input.addEventListener('input', () => {
+        if (pagerIds.length) { applyVisibility(); return; }
         const q = input.value.trim().toLowerCase();
         if (!q) {
             for (const s of sections) s.hidden = false;
@@ -299,11 +300,71 @@ function renderSectionsPage(data, page) {
         navHtml += `<a href="#${esc(s.id)}">${esc(s.nav || s.title)}</a>`;
     }
     $('#nav').innerHTML = navHtml;
-    $('#main').innerHTML = sections.map((s) => `
+    $('#main').innerHTML = sections.map((s, i) => {
+        const prev = sections[i - 1];
+        const next = sections[i + 1];
+        const pager = `
+        <div class="pager">
+            ${prev ? `<a class="pager-prev" href="#${esc(prev.id)}">前の項目<span>← ${esc(prev.nav || prev.title)}</span></a>` : '<span></span>'}
+            ${next ? `<a class="pager-next" href="#${esc(next.id)}">次の項目<span>${esc(next.nav || next.title)} →</span></a>` : ''}
+        </div>`;
+        return `
         <section id="${esc(s.id)}">
             <h2>${esc(s.title)}</h2>
             ${renderSection(s)}
-        </section>`).join('');
+            ${pager}
+        </section>`;
+    }).join('');
+}
+
+// ─── One-section pager mode ───
+let pagerIds = [];
+let currentId = null;
+
+function applyVisibility() {
+    const q = ($('#search').value || '').trim().toLowerCase();
+    const secs = [...document.querySelectorAll('main section')];
+    if (q) {
+        let hits = 0;
+        for (const s of secs) {
+            const hit = s.textContent.toLowerCase().includes(q);
+            s.hidden = !hit;
+            if (hit) hits++;
+        }
+        $('#no-results').hidden = hits > 0;
+        $('#search-status').textContent = hits ? `${hits}件` : '';
+        return;
+    }
+    $('#no-results').hidden = true;
+    $('#search-status').textContent = '';
+    for (const s of secs) s.hidden = s.id !== currentId;
+}
+
+function showSection(id, scroll) {
+    if (!pagerIds.includes(id)) id = pagerIds[0];
+    currentId = id;
+    for (const a of document.querySelectorAll('nav#nav a')) {
+        const on = a.getAttribute('href') === '#' + id;
+        a.classList.toggle('active', on);
+        if (on) {
+            const nav = a.closest('nav');
+            const nr = nav.getBoundingClientRect();
+            const lr = a.getBoundingClientRect();
+            nav.scrollTo({
+                left: nav.scrollLeft + (lr.left - nr.left) - (nav.clientWidth - lr.width) / 2,
+                behavior: 'auto',
+            });
+        }
+    }
+    applyVisibility();
+    if (scroll) window.scrollTo(0, 0);
+}
+
+function initPager() {
+    pagerIds = [...document.querySelectorAll('main section')].map((s) => s.id);
+    if (!pagerIds.length) return;
+    showSection(location.hash.slice(1), false);
+    addEventListener('hashchange', () => showSection(location.hash.slice(1), true));
 }
 
 async function main() {
@@ -339,7 +400,8 @@ async function main() {
     else renderSectionsPage(data, page);
 
     initSearch();
-    initScrollspy();
+    if (page !== 'home' && document.querySelector('main section')) initPager();
+    else initScrollspy();
     initToTop();
 }
 

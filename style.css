@@ -738,3 +738,55 @@ p { margin-bottom: 12px; }
 @media (prefers-reduced-motion: reduce) and (max-width: 1023px) {
     #brand, #search-wrap { transition: none; }
 }
+
+/* ═══ Pager mode preview ═══ */
+.pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.pager a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--surface-2);
+    transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.pager a span { font-size: 15.5px; font-weight: 700; color: var(--text); }
+
+.pager .pager-next {
+    margin-left: auto;
+    text-align: right;
+    background: linear-gradient(120deg, #8dc63f, #00aeef);
+    color: rgba(11, 14, 18, 0.72);
+}
+
+.pager .pager-next span { color: #0b0e12; }
+
+@media (hover: hover) {
+    .pager a:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+}
+
+.pager a:active { transform: scale(0.96); transition-duration: 150ms; }
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+
+main section:not([hidden]) { animation: rise 250ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+    main section:not([hidden]) { animation: none; }
+    .pager a { transition: none; }
+}
