@@ -33,6 +33,7 @@ function renderBlocks(blocks) {
             return `<ul>${(b.items || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
         }
         if (b.type === 'note') return `<p class="note">${esc(b.text)}</p>`;
+        if (b.type === 'img') return `<img class="block-img" src="${esc(b.src)}" alt="${esc(b.alt || '')}" loading="lazy">`;
         if (b.type === 'table') {
             const head = (b.headers || []).map((h) => `<th>${esc(h)}</th>`).join('');
             const rows = (b.rows || []).map((r) =>

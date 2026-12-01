@@ -429,6 +429,15 @@ main section ul {
 main section li { margin-bottom: 8px; }
 main section li::marker { color: var(--marker); font-weight: 700; }
 
+.block-img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 12px auto;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.1), var(--shadow);
+}
+
 .note {
     background: var(--note-bg);
     border: 1px solid var(--note-border);
