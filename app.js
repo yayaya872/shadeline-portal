@@ -250,25 +250,17 @@ function renderHome(data) {
         <section id="guide">
             <h2>ガイド</h2>
             <div class="link-cards">
+                <a class="link-card" href="guide.html">
+                    <span class="link-card-title">初心者ガイド</span>
+                    <span class="link-card-desc">初めての方へ・RPとは・用語集・初心者について</span>
+                </a>
                 <a class="link-card" href="rules.html">
-                    <span class="link-card-title">基本ルール</span>
+                    <span class="link-card-title">ルール</span>
                     <span class="link-card-desc">参加前に必ず読んでください</span>
                 </a>
-                <a class="link-card" href="penalty.html">
-                    <span class="link-card-title">禁止事項と処罰</span>
-                    <span class="link-card-desc">パワーゲーム・勧誘・処罰・NFCについて</span>
-                </a>
-                <a class="link-card" href="guide.html">
-                    <span class="link-card-title">サーバーガイド</span>
-                    <span class="link-card-desc">初めての方へ・キー操作・コマンド・用語集</span>
-                </a>
-                <a class="link-card" href="manual.html">
-                    <span class="link-card-title">市民マニュアル</span>
-                    <span class="link-card-desc">ジョブ仕様・職業ルール・公務員ルール</span>
-                </a>
-                <a class="link-card" href="crime.html">
-                    <span class="link-card-title">犯罪・法律</span>
-                    <span class="link-card-desc">犯罪の仕様とルール・犯罪カタログ・法律（刑罰）</span>
+                <a class="link-card" href="spec.html">
+                    <span class="link-card-title">仕様</span>
+                    <span class="link-card-desc">キー操作・コマンド・ジョブ・犯罪・法律</span>
                 </a>
             </div>
         </section>`;
