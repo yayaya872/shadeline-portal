@@ -287,13 +287,23 @@ function renderSectionsPage(data, page) {
     let navHtml = '';
     let lastGroup = null;
     for (const s of sections) {
-        if (s.group && s.group !== lastGroup) {
-            navHtml += `<span class="nav-group">${esc(s.group)}</span>`;
+        if (s.group !== lastGroup) {
+            if (lastGroup) navHtml += '</div></div>';
+            if (s.group) navHtml += `<div class="nav-acc"><button class="nav-acc-head" type="button">${esc(s.group)}<span class="nav-acc-arrow">▾</span></button><div class="nav-acc-items">`;
             lastGroup = s.group;
         }
         navHtml += `<a href="#${esc(s.id)}">${esc(s.nav || s.title)}</a>`;
     }
+    if (lastGroup) navHtml += '</div></div>';
     $('#nav').innerHTML = navHtml;
+    for (const head of document.querySelectorAll('.nav-acc-head')) {
+        head.addEventListener('click', () => {
+            const acc = head.closest('.nav-acc');
+            const willOpen = !acc.classList.contains('open');
+            for (const a of document.querySelectorAll('.nav-acc')) a.classList.remove('open');
+            if (willOpen) acc.classList.add('open');
+        });
+    }
     $('#main').innerHTML = sections.map((s, i) => {
         const prev = sections[i - 1];
         const next = sections[i + 1];
@@ -347,6 +357,10 @@ function showSection(id, scroll) {
         const on = a.getAttribute('href') === '#' + id;
         a.classList.toggle('active', on);
         if (on) {
+            const acc = a.closest('.nav-acc');
+            if (acc) {
+                for (const x of document.querySelectorAll('.nav-acc')) x.classList.toggle('open', x === acc);
+            }
             const nav = a.closest('nav');
             const nr = nav.getBoundingClientRect();
             const lr = a.getBoundingClientRect();
@@ -367,8 +381,32 @@ function initPager() {
     addEventListener('hashchange', () => showSection(location.hash.slice(1), true));
 }
 
+function initTocFab() {
+    const fab = $('#toc-fab');
+    if (!fab) return;
+    const sync = () => {
+        const open = document.body.classList.contains('toc-open');
+        fab.textContent = open ? '閉じる' : '目次';
+        fab.setAttribute('aria-label', open ? '目次を閉じる' : '目次を開く');
+    };
+    fab.addEventListener('click', () => {
+        const opening = !document.body.classList.contains('toc-open');
+        document.body.classList.toggle('toc-open', opening);
+        if (opening) document.body.classList.add('compact');
+        sync();
+    });
+    $('#nav').addEventListener('click', (e) => {
+        if (e.target.closest('a')) {
+            document.body.classList.remove('toc-open');
+            sync();
+        }
+    });
+    sync();
+}
+
 async function main() {
     initTheme();
+    initTocFab();
     const page = document.body.dataset.page || 'home';
     for (const a of document.querySelectorAll('#page-tabs a')) {
         if (a.dataset.tab === page) a.classList.add('active');
