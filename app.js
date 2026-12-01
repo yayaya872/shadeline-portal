@@ -308,9 +308,15 @@ function renderSectionsPage(data, page) {
             ${prev ? `<a class="pager-prev" href="#${esc(prev.id)}">前の項目<span>← ${esc(prev.nav || prev.title)}</span></a>` : '<span></span>'}
             ${next ? `<a class="pager-next" href="#${esc(next.id)}">次の項目<span>${esc(next.nav || next.title)} →</span></a>` : ''}
         </div>`;
+        const points = (s.points && s.points.length) ? `
+            <div class="points">
+                <div class="points-title">要点・重要事項</div>
+                <ul>${s.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>
+            </div>` : '';
         return `
         <section id="${esc(s.id)}">
             <h2>${esc(s.title)}</h2>
+            ${points}
             ${renderSection(s)}
             ${pager}
         </section>`;

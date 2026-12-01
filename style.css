@@ -790,3 +790,25 @@ main section:not([hidden]) { animation: rise 250ms ease-out both; }
     main section:not([hidden]) { animation: none; }
     .pager a { transition: none; }
 }
+
+/* ═══ Points box preview ═══ */
+.points {
+    background: color-mix(in srgb, var(--marker) 7%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--marker) 35%, transparent);
+    border-left: 4px solid var(--marker);
+    border-radius: 10px;
+    padding: 13px 16px 6px;
+    margin: 0 0 18px;
+}
+
+.points-title {
+    font-weight: 900;
+    font-size: 14.5px;
+    letter-spacing: 0.06em;
+    color: var(--marker);
+    margin-bottom: 7px;
+}
+
+.points ul { margin: 0; padding-left: 20px; color: var(--text-2); }
+.points li { margin-bottom: 7px; }
+.points li::marker { color: var(--marker); font-weight: 700; }
