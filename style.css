@@ -651,3 +651,90 @@ code {
     .slide-text { font-size: 13.5px; }
     .ss-arrow { display: none; }
 }
+
+/* ═══ Layout preview v2: colors untouched, structure only ═══ */
+
+/* 余白のリズムを8px系に統一 */
+main section {
+    border-radius: 16px;
+    padding: 28px 32px 20px;
+    margin-bottom: 24px;
+}
+
+h2 { margin-bottom: 16px; }
+p { margin-bottom: 12px; }
+
+/* 広い画面では目次を左サイドバーにして本文と2カラムに */
+@media (min-width: 1024px) {
+    body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 232px minmax(0, 856px) minmax(0, 1fr);
+    }
+
+    .accent-bar, #toolbar, footer { grid-column: 1 / -1; }
+
+    .toolbar-inner { max-width: 1152px; }
+
+    nav {
+        grid-column: 2;
+        flex-direction: column;
+        align-items: stretch;
+        max-width: none;
+        margin: 0;
+        padding: 28px 4px 16px 16px;
+        position: sticky;
+        top: 158px;
+        align-self: start;
+        max-height: calc(100vh - 174px);
+        overflow-y: auto;
+        overflow-x: hidden;
+        overscroll-behavior: contain;
+    }
+
+    nav a { justify-content: flex-start; }
+    .nav-group { padding: 12px 10px 2px; }
+
+    main {
+        grid-column: 3;
+        max-width: none;
+        width: 100%;
+        margin: 0;
+        padding: 28px 16px 32px 24px;
+    }
+
+    /* トップには目次が無いので本文を2カラム分使う */
+    body[data-page="home"] main { grid-column: 2 / 4; }
+}
+
+/* ═══ Narrow screens: sticky toc + compact toolbar ═══ */
+@media (max-width: 1023px) {
+    #brand, #search-wrap {
+        max-height: 72px;
+        overflow: hidden;
+        transition: max-height 250ms ease-out, opacity 250ms ease-out, margin 250ms ease-out;
+    }
+
+    body.compact #brand, body.compact #search-wrap {
+        max-height: 0;
+        opacity: 0;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    nav {
+        position: sticky;
+        top: 66px;
+        z-index: 90;
+        padding: 8px 16px;
+        background:
+            linear-gradient(var(--toolbar-veil), var(--toolbar-veil)),
+            url('hero.webp') center 32% / cover no-repeat;
+        backdrop-filter: blur(8px);
+    }
+
+    main section { scroll-margin-top: 130px; }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 1023px) {
+    #brand, #search-wrap { transition: none; }
+}

@@ -344,3 +344,10 @@ async function main() {
 }
 
 main();
+
+// Preview: compact toolbar while scrolling (narrow screens)
+addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > 160) document.body.classList.add('compact');
+    else if (y < 80) document.body.classList.remove('compact');
+}, { passive: true });
